@@ -1,0 +1,30 @@
+<div class="card">
+  <div class="card-header">Filtros</div>
+  <div class="card-body row g-3">
+
+    <div class="col-md-3">
+      <label for="fName" class="form-label">Nombre</label>
+      <input id="fName" class="form-control" [(ngModel)]="name" (ngModelChange)="apply()">
+    </div>
+
+    <div class="col-md-3">
+      <label for="fCategory" class="form-label">Categoría</label>
+      <input id="fCategory" class="form-control" [(ngModel)]="category" (ngModelChange)="apply()">
+    </div>
+
+    <div class="col-md-3">
+      <label for="fPrice" class="form-label">Precio máx.</label>
+      <input id="fPrice" type="number" class="form-control" [(ngModel)]="maxPrice" (ngModelChange)="apply()">
+    </div>
+
+    <div class="col-md-3">
+      <label for="fActive" class="form-label">Activo</label>
+      <select id="fActive" class="form-select" [(ngModel)]="active" (ngModelChange)="apply()">
+        <option value="all">Todos</option>
+        <option value="true">Activos</option>
+        <option value="false">Inactivos</option>
+      </select>
+    </div>
+
+  </div>
+</div>

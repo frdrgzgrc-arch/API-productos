@@ -1,0 +1,23 @@
+<div class="card h-100 shadow-sm">
+  <img *ngIf="product.image" [src]="product.image" class="card-img-top" [alt]="product.name">
+
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start gap-2">
+      <div>
+        <h5 class="card-title mb-1">{{ product.name }}</h5>
+        <div class="text-muted small">{{ product.category }}</div>
+      </div>
+
+      <span class="badge" [class.bg-success]="product.active" [class.bg-secondary]="!product.active">
+        {{ product.active ? 'Activo' : 'Inactivo' }}
+      </span>
+    </div>
+
+    <p class="mt-2 mb-2 small">{{ product.description || '—' }}</p>
+
+    <div class="d-flex justify-content-between align-items-center mt-3">
+      <div class="fw-semibold">{{ product.price | currency:'EUR' }}</div>
+      <button class="btn btn-outline-danger btn-sm" (click)="delete.emit(product.id)">Eliminar</button>
+    </div>
+  </div>
+</div>

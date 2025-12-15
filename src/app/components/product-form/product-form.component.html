@@ -1,0 +1,43 @@
+<div class="card">
+  <div class="card-header">Nuevo producto</div>
+
+  <div class="card-body">
+    <form [formGroup]="form" (ngSubmit)="submit()" class="row g-3">
+
+      <div class="col-md-6">
+        <label for="pName" class="form-label">Nombre</label>
+        <input id="pName" class="form-control" formControlName="name">
+      </div>
+
+      <div class="col-md-6">
+        <label for="pCategory" class="form-label">Categoría</label>
+        <input id="pCategory" class="form-control" formControlName="category">
+      </div>
+
+      <div class="col-md-4">
+        <label for="pPrice" class="form-label">Precio</label>
+        <input id="pPrice" type="number" class="form-control" formControlName="price">
+      </div>
+
+      <div class="col-md-4 d-flex align-items-end">
+        <div class="form-check">
+          <input id="pActive" type="checkbox" class="form-check-input" formControlName="active">
+          <label for="pActive" class="form-check-label">Activo</label>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <label for="pDesc" class="form-label">Descripción</label>
+        <textarea id="pDesc" class="form-control" rows="2" formControlName="description"></textarea>
+      </div>
+
+      <div class="col-12 d-flex gap-2 align-items-center">
+        <button class="btn btn-primary" [disabled]="saving">
+          {{ saving ? 'Guardando...' : 'Crear' }}
+        </button>
+        <span class="text-danger small" *ngIf="error">{{ error }}</span>
+      </div>
+
+    </form>
+  </div>
+</div>
